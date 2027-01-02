@@ -86,6 +86,7 @@ git clone https://github.com/flint-proxy/libmihomo-android.git
 
 | Библиотека | Ядро Concord | `bridgeABI` |
 | :--- | :--- | :---: |
+| `v0.1.1-flint.8` | `v0.1.1-flint.8` | 1 |
 | `v0.1.1-flint.6` | `v0.1.1-flint.6` | 1 |
 | `v0.1.1-flint.5` | `v0.1.1-flint.5` | 1 |
 | `v0.1.1-flint.4` | `v0.1.1-flint.4` | 1 |

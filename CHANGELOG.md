@@ -9,10 +9,27 @@ changes bump `bridgeABI`.
 
 ## [Unreleased]
 
+## [0.1.1-flint.8] - 2027-01-02
+
+The Kotlin API and `bridgeABI` (1) are the same. There is no `v0.1.1-flint.7`.
+
 ### Changed
-- `concord_jni.c` declares `concord_start` with the `on_thread_stop` argument
-  that the next core takes, and passes none: a thread still detaches itself from
-  the JVM as it exits.
+- Concord v0.1.1-flint.8, with upstream's changes up to 1 January. What is new
+  in it is in its
+  [changelog](https://github.com/flint-proxy/concord/blob/v0.1.1-flint.8/CHANGELOG.md).
+- The HTTP/2 of an XHTTP node looks like Chrome's, and a download through one is
+  no longer held back on a long path.
+- Connections waiting for a gRPC or XHTTP node share one dial. While the server
+  refuses, the dials wait for a pause that grows to a second.
+- A node with `reality-opts` and no `support-x25519mlkem768` offers the
+  post-quantum key share. If a node on an old server stops connecting, set it to
+  `false`.
+- `concord_jni.c` passes `concord_start` the `on_thread_stop` argument this core
+  takes, as none: a thread still detaches itself from the JVM as it exits.
+
+### Added
+- CI opens pages over the VPN through XHTTP nodes of a real Xray, under TLS and
+  REALITY, and again after the emulator changes its network.
 
 ## [0.1.1-flint.6] - 2026-12-31
 
