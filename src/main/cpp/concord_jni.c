@@ -13,7 +13,8 @@ typedef struct {
     void (*release)(void *context);
 } ConcordPlatformHost;
 
-extern int32_t concord_start(void (*on_thread_start)(void *context), void *context);
+extern int32_t concord_start(void (*on_thread_start)(void *context), void (*on_thread_stop)(void *context),
+                             void *context);
 extern int32_t concord_set_platform_host(const ConcordPlatformHost *host);
 extern uint64_t concord_open_callback(
     bool (*deliver)(void *context, const uint8_t *data, size_t len),
@@ -256,7 +257,7 @@ JNIEXPORT jint JNICALL
 Java_io_github_oviron_libconcord_Concord_nativeStart(JNIEnv *env, jobject thiz) {
     (void)env;
     (void)thiz;
-    return (jint)concord_start(on_core_thread_start, NULL);
+    return (jint)concord_start(on_core_thread_start, NULL, NULL);
 }
 
 JNIEXPORT jint JNICALL

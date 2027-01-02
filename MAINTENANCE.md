@@ -34,6 +34,7 @@ src/androidTest/             # Tests with the real core, on a device, and the
 consumer-rules.pro           # R8 rules shipped with the .aar
 scripts/validate-jni-keep.sh # Kotlin, C and R8 rules agree (before each build)
 scripts/check-aar.sh         # Exports, sonames, alignment of the built .aar
+scripts/test-node.sh         # The Xray with XHTTP nodes that NodeTest goes through
 scripts/core-version.sh      # The release tag that core/ is pinned to
 oviron-signing*.pub*         # Public keys of the release signatures
 ```
@@ -107,7 +108,8 @@ after a rotation replace the two public keys here.
 ## Core contract
 
 The instrumented tests here cover the library: it loads, the core starts,
-sessions, callbacks and the TUN work. How the core behaves for an app is a
+sessions, callbacks and the TUN work, and pages open through XHTTP nodes of a
+real Xray on Wi-Fi, on mobile data and back. How the core behaves for an app is a
 contract of that app. flint-proxy/flint-android has one that both of its cores are
 held to. `build.yml` runs it at the end against the `.aar` it has just built, so
 a pull request with a new core and a release pass it alike. It runs twice:

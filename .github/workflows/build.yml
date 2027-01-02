@@ -118,6 +118,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # The server of NodeTest, on this machine: 10.0.2.2 for the emulator.
+      - name: Start the XHTTP nodes
+        run: ./scripts/test-node.sh "$RUNNER_TEMP/node"
+
       - name: Instrumented tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
@@ -126,13 +130,16 @@ jobs:
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: true
-          script: ./gradlew :connectedDebugAndroidTest -Pabis=x86_64 --no-daemon
+          script: ./gradlew :connectedDebugAndroidTest -Pabis=x86_64 -Pandroid.testInstrumentationRunnerArguments.node=http://10.0.2.2:8080 --no-daemon
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: device-test-report
-          path: build/reports/androidTests
+          path: |
+            build/reports/androidTests
+            build/outputs/androidTest-results
+            ${{ runner.temp }}/node/*.log
           retention-days: 7
 
   # What Flint asks of a core, tested with this .aar in place of the one it
